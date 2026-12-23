@@ -12,6 +12,7 @@ from datetime import datetime
 from typing import Any
 
 from app.config import STATES
+from app.services import event_log
 
 
 class DeviceValidationError(ValueError):
@@ -82,15 +83,15 @@ class DeviceBase:
     # ---------- журнал ----------
 
     def add_event(self, state: str, message: str, values: dict[str, Any] | None = None) -> None:
-        """Добавляет запись в журнал последних состояний прибора."""
-        self.journal.append(
-            {
-                "time": datetime.now().isoformat(sep=" ", timespec="milliseconds"),
-                "state": state,
-                "message": message,
-                **({"values": values} if values else {}),
-            }
-        )
+        """Добавляет запись в журнал прибора и в общий журнал событий."""
+        record = {
+            "time": datetime.now().isoformat(sep=" ", timespec="milliseconds"),
+            "state": state,
+            "message": message,
+            **({"values": values} if values else {}),
+        }
+        self.journal.append(record)
+        event_log.add_global(self.device_id, self.title, record)
 
     # ---------- данные и состояние ----------
 

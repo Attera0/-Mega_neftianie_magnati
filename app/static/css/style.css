@@ -57,6 +57,37 @@ body {
 .card-title { font-size: 1.05rem; margin-bottom: 12px; }
 .hint { margin-top: 10px; font-size: 0.8rem; color: var(--unknown); }
 
+/* Toolbar страницы событий и кнопки */
+.events-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.btn:hover { background: #f6f9fd; }
+.btn-secondary { color: var(--error); border-color: #f0d3d3; }
+.btn-secondary:hover { background: #fdf3f3; }
+select {
+    padding: 7px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
 /* ---------- Главная страница ---------- */
 .home-layout {
     display: grid;

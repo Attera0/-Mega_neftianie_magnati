@@ -1,5 +1,18 @@
 {% extends "base.html" %}
 {% block title %}БКК1{% endblock %}
 {% block content %}
-<section class="page"><h1>БКК1</h1><p class="placeholder">Каркас страницы. Реализация — этап 8.</p></section>
+<section class="page">
+    <h1>БКК1</h1>
+    <div class="device-layout">
+        <div class="device-main">
+            <div class="card">
+                <h2 class="card-title">Управление</h2>
+                <p class="placeholder">Формы управления — этап 11.</p>
+            </div>
+        </div>
+        <div class="device-side">
+            {% include "_device_journal.html" %}
+        </div>
+    </div>
+</section>
 {% endblock %}

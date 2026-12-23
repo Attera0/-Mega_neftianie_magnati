@@ -1,0 +1,17 @@
+{# Блок «последние 10 состояний» для страницы прибора.
+   Заполнение — app.js через /api/devices/{id}/journal. #}
+<div class="card device-journal-card">
+    <h2 class="card-title">Последние 10 состояний</h2>
+    <table class="journal-table">
+        <thead>
+            <tr>
+                <th>Время</th>
+                <th>Состояние</th>
+                <th>Сообщение</th>
+            </tr>
+        </thead>
+        <tbody id="device-journal-body" data-device="{{ device_id }}">
+            <tr><td colspan="3" class="placeholder">Загрузка…</td></tr>
+        </tbody>
+    </table>
+</div>

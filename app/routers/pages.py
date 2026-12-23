@@ -18,7 +18,7 @@ async def index(request: Request):
 
 @router.get("/bkk1", response_class=HTMLResponse)
 async def bkk1(request: Request):
-    return templates.TemplateResponse(request, "bkk1.html")
+    return templates.TemplateResponse(request, "bkk1.html", {"device_id": "bkk1"})
 
 
 @router.get("/pvt110", response_class=HTMLResponse)

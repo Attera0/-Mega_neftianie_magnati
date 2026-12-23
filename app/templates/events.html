@@ -1,5 +1,36 @@
 {% extends "base.html" %}
 {% block title %}Журнал событий{% endblock %}
 {% block content %}
-<section class="page"><h1>Журнал событий</h1><p class="placeholder">Каркас страницы. Реализация — этап 10.</p></section>
+<section class="page">
+    <h1>Журнал событий</h1>
+    <div class="card">
+        <div class="events-toolbar">
+            <label>
+                Прибор:
+                <select id="events-device">
+                    <option value="">Все приборы</option>
+                    <option value="bkk1">БКК1</option>
+                    <option value="pvt110">ПВТ110</option>
+                    <option value="pchv">ПЧВ</option>
+                    <option value="mv110">МВ110</option>
+                </select>
+            </label>
+            <button id="events-clear" type="button" class="btn btn-secondary">Очистить журнал</button>
+        </div>
+        <table class="journal-table">
+            <thead>
+                <tr>
+                    <th>Время</th>
+                    <th>Прибор</th>
+                    <th>Состояние</th>
+                    <th>Сообщение</th>
+                </tr>
+            </thead>
+            <tbody id="events-body">
+                <tr><td colspan="4" class="placeholder">Загрузка…</td></tr>
+            </tbody>
+        </table>
+        <p class="hint">Обновляется автоматически каждые 2 с</p>
+    </div>
+</section>
 {% endblock %}

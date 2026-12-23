@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app.routers import pages
-from app.routers.api import devices_router
+from app.routers.api import devices_router, events_router
 from app.services.poller import poll_loop
 
 DESCRIPTION = """
@@ -39,6 +39,7 @@ app = FastAPI(
 
 app.include_router(pages.router)
 app.include_router(devices_router)
+app.include_router(events_router)
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 
