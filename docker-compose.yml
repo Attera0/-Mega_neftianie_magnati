@@ -1,0 +1,29 @@
+services:
+  vfd-service:
+    image: mega-magnati-vfd
+    build:
+      context: .
+    command: ["python", "-m", "frequency_service.app"]
+    environment:
+      VFD_PORT: "5001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/api/vfd/status')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  app:
+    image: mega-magnati-app
+    build:
+      context: .
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      VFD_BASE_URL: "http://vfd-service:5001"
+      DEMO_MODE: "1"
+    depends_on:
+      vfd-service:
+        condition: service_healthy
+    restart: unless-stopped

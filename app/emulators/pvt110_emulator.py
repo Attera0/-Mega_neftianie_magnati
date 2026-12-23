@@ -30,10 +30,11 @@ class PVT110Emulator:
             "humidity": round(self._humidity, 1),
             "temperature": round(self._temperature, 1),
         }
-        # каждые 11-й цикл короткий «обрыв» зонда
+        # каждые 11-й цикл короткий «обрыв» зонда: только флаг, без измерений
         if self._tick % 11 == 0:
-            params["sensor_ok"] = False
-        else:
-            params["sensor_ok"] = True
+            self.device.dispatch("set_measurement", {"sensor_ok": False})
+            return {"sensor_ok": False}
+
+        params["sensor_ok"] = True
         self.device.dispatch("set_measurement", params)
         return params
