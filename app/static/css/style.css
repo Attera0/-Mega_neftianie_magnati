@@ -1,0 +1,155 @@
+/* Базовые стили HMI: тёмный графитово-синий сайдбар, светлая рабочая область. */
+:root {
+    --sidebar-bg: #1b2432;
+    --sidebar-text: #cfd6e4;
+    --accent: #2f6fed;
+    --workspace-bg: #f2f5f9;
+    --card-bg: #ffffff;
+    --card-border: #e3e8ef;
+    --text: #1f2a37;
+    --ok: #2e9e5b;
+    --warn: #d9a514;
+    --error: #d64545;
+    --unknown: #9aa5b1;
+    --info: #2f6fed;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    display: flex;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--workspace-bg);
+}
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 20px 12px;
+}
+.sidebar-brand {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    padding: 0 12px 18px;
+}
+.sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.08); }
+.workspace { flex: 1; padding: 28px; min-width: 0; }
+.page h1 { margin-bottom: 16px; font-size: 1.5rem; }
+.placeholder { color: var(--unknown); }
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+.card-title { font-size: 1.05rem; margin-bottom: 12px; }
+.hint { margin-top: 10px; font-size: 0.8rem; color: var(--unknown); }
+
+/* ---------- Главная страница ---------- */
+.home-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+.device-list { grid-column: 1; }
+.status-log { grid-column: 2; min-width: 0; }
+
+.device-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--unknown);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--card-bg);
+    transition: background 0.15s;
+}
+.device-row:hover { background: #f6f9fd; }
+.device-name { font-weight: 600; }
+.device-status { font-size: 0.85rem; color: var(--unknown); }
+.device-state-dot {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--unknown);
+}
+
+/* Цветовые коды состояний (зелёный/жёлтый/красный/серый/синий) */
+.st-normal   { border-left-color: var(--ok); }
+.st-normal   .device-state-dot { background: var(--ok); }
+.st-warning  { border-left-color: var(--warn); }
+.st-warning  .device-state-dot { background: var(--warn); }
+.st-error    { border-left-color: var(--error); }
+.st-error    .device-state-dot { background: var(--error); }
+.st-unknown, .st-offline { border-left-color: var(--unknown); }
+.st-unknown  .device-state-dot, .st-offline .device-state-dot { background: var(--unknown); }
+.st-info     { border-left-color: var(--info); }
+.st-info     .device-state-dot { background: var(--info); }
+.st-unknown-text { color: var(--unknown); }
+
+/* Бейдж состояния для таблиц */
+.state-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #fff;
+    background: var(--unknown);
+}
+.state-badge.st-normal   { background: var(--ok); }
+.state-badge.st-warning  { background: var(--warn); }
+.state-badge.st-error    { background: var(--error); }
+.state-badge.st-unknown, .state-badge.st-offline { background: var(--unknown); }
+.state-badge.st-info     { background: var(--info); }
+
+/* Таблицы журналов */
+.journal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.journal-table th, .journal-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--card-border);
+    text-align: left;
+    white-space: nowrap;
+}
+.journal-table td:last-child { white-space: normal; }
+.journal-table th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--unknown);
+    border-bottom: 2px solid var(--card-border);
+}
+
+@media (max-width: 900px) {
+    .home-layout { grid-template-columns: 1fr; }
+    .device-list, .status-log { grid-column: 1; }
+}
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; display: flex; align-items: center; gap: 12px; }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+}

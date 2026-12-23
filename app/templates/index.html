@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<section class="page">
+    <h1>Главная</h1>
+    <div class="home-layout">
+        <!-- Слева: перечень приборов -->
+        <div class="card device-list" id="device-list">
+            <h2 class="card-title">Приборы</h2>
+            <div id="device-rows">
+                <p class="placeholder" id="device-list-placeholder">Загрузка…</p>
+                <!-- Строки приборов рисует app.js из /api/meta/devices + /api/devices/status -->
+            </div>
+        </div>
+
+        <!-- Справа: общий журнал статусов -->
+        <div class="card status-log">
+            <h2 class="card-title">Общий журнал статусов</h2>
+            <table class="journal-table">
+                <thead>
+                    <tr>
+                        <th>Время</th>
+                        <th>Прибор</th>
+                        <th>Состояние</th>
+                        <th>Сообщение</th>
+                    </tr>
+                </thead>
+                <tbody id="global-journal">
+                    <tr><td colspan="4" class="placeholder">Загрузка…</td></tr>
+                </tbody>
+            </table>
+            <p class="hint">Обновляется автоматически каждые 2 с</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

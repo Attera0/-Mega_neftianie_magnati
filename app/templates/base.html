@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HMI{% endblock %} — Команда №7</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">HMI · Команда №7</div>
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item">Главная</a>
+            <a href="/bkk1" class="nav-item">БКК1</a>
+            <a href="/pvt110" class="nav-item">ПВТ110</a>
+            <a href="/pchv" class="nav-item">ПЧВ</a>
+            <a href="/io" class="nav-item">IO-модуль</a>
+            <a href="/events" class="nav-item">Журнал событий</a>
+        </nav>
+    </aside>
+    <main class="workspace">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

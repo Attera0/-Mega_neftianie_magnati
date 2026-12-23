@@ -1,0 +1,824 @@
+{
+  "device": "MV110-24/220.32DN",
+  "title": "МВ110-24/220.32ДН",
+  "kind": "discrete_input_module",
+  "protocol": "Modbus RTU",
+  "source": {
+    "document": "Руководство по эксплуатации МВ110-32ДН, 1-RU-34542-1.15 (файл docs/manuals/re_mv110-32dn.pdf)",
+    "sections": [
+      "8.3 Протокол Modbus",
+      "Приложение А. Настраиваемые параметры",
+      "Приложение Б. Регистры протокола Modbus"
+    ],
+    "url": "https://owen.ru/product/moduli_diskretnogo_vvoda_s_interfejsom_rs_485/documentation"
+  },
+  "modbus": {
+    "slave_address_range": [
+      1,
+      247
+    ],
+    "broadcast_address": 0,
+    "default_base_address": 16,
+    "functions_read": [
+      3,
+      4
+    ],
+    "functions_write": [
+      16
+    ],
+    "address_note": "Адреса приведены так, как указано в руководстве (номера регистров, десятичные и шестнадцатеричные)."
+  },
+  "serial_defaults": {
+    "baudrate_code": 2,
+    "baudrate": 9600,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "response_delay_ms": 2
+  },
+  "serial_options": {
+    "baudrate_codes": {
+      "0": 2400,
+      "1": 4800,
+      "2": 9600,
+      "3": 14400,
+      "4": 19200,
+      "5": 28800,
+      "6": 38400,
+      "7": 57600,
+      "8": 115200
+    },
+    "unsupported_combinations": [
+      "без чётности, 1 стоп-бит, 7 бит",
+      "чётность, 2 стоп-бита, 8 бит",
+      "нечётность, 2 стоп-бита, 8 бит"
+    ]
+  },
+  "io": {
+    "discrete_inputs": 32,
+    "discrete_outputs": "UNSET"
+  },
+  "registers": [
+    {
+      "id": "input_mask",
+      "name": "Битовая маска значений входов",
+      "address_dec": 99,
+      "address_hex": "0x0063",
+      "count": 2,
+      "type": "Uint32",
+      "access": "R",
+      "unit": null,
+      "range": "0..4294967295",
+      "default": null,
+      "scale": null,
+      "description": "Состояние всех 32 дискретных входов. Регистр 0x63 содержит входы 32..17 (старшее слово), регистр 0x64 содержит входы 16..1 (младшее слово). Бит 1 = «Замкнут», бит 0 = «Разомкнут». Старший бит соответствует входу с наибольшим номером.",
+      "function_read": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "input_mask_hi",
+      "name": "Маска входов 32..17",
+      "address_dec": 99,
+      "address_hex": "0x0063",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Старшее слово маски: биты 15..8 = входы 32..25, биты 7..0 = входы 24..17.",
+      "function_read": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "input_mask_lo",
+      "name": "Маска входов 16..1",
+      "address_dec": 100,
+      "address_hex": "0x0064",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Младшее слово маски: биты 15..8 = входы 16..9, биты 7..0 = входы 8..1.",
+      "function_read": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "network_timeout",
+      "name": "Максимальный сетевой тайм-аут (t.out)",
+      "address_dec": 96,
+      "address_hex": "0x0060",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "с",
+      "range": "0..600",
+      "default": 0,
+      "scale": null,
+      "description": "При отсутствии запросов мастера дольше этого времени прибор переходит в режим «Авария» (светодиод «Авария»). 0 = функция отключена.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_01",
+      "name": "Значение на входе №1",
+      "address_dec": 101,
+      "address_hex": "0x0065",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №1. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_02",
+      "name": "Значение на входе №2",
+      "address_dec": 102,
+      "address_hex": "0x0066",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №2. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_03",
+      "name": "Значение на входе №3",
+      "address_dec": 103,
+      "address_hex": "0x0067",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №3. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_04",
+      "name": "Значение на входе №4",
+      "address_dec": 104,
+      "address_hex": "0x0068",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №4. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_05",
+      "name": "Значение на входе №5",
+      "address_dec": 105,
+      "address_hex": "0x0069",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №5. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_06",
+      "name": "Значение на входе №6",
+      "address_dec": 106,
+      "address_hex": "0x006A",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №6. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_07",
+      "name": "Значение на входе №7",
+      "address_dec": 107,
+      "address_hex": "0x006B",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №7. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_08",
+      "name": "Значение на входе №8",
+      "address_dec": 108,
+      "address_hex": "0x006C",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №8. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_09",
+      "name": "Значение на входе №9",
+      "address_dec": 109,
+      "address_hex": "0x006D",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №9. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_10",
+      "name": "Значение на входе №10",
+      "address_dec": 110,
+      "address_hex": "0x006E",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №10. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_11",
+      "name": "Значение на входе №11",
+      "address_dec": 111,
+      "address_hex": "0x006F",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №11. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_12",
+      "name": "Значение на входе №12",
+      "address_dec": 112,
+      "address_hex": "0x0070",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №12. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_13",
+      "name": "Значение на входе №13",
+      "address_dec": 113,
+      "address_hex": "0x0071",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №13. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_14",
+      "name": "Значение на входе №14",
+      "address_dec": 114,
+      "address_hex": "0x0072",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №14. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_15",
+      "name": "Значение на входе №15",
+      "address_dec": 115,
+      "address_hex": "0x0073",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №15. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_16",
+      "name": "Значение на входе №16",
+      "address_dec": 116,
+      "address_hex": "0x0074",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №16. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_17",
+      "name": "Значение на входе №17",
+      "address_dec": 117,
+      "address_hex": "0x0075",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №17. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_18",
+      "name": "Значение на входе №18",
+      "address_dec": 118,
+      "address_hex": "0x0076",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №18. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_19",
+      "name": "Значение на входе №19",
+      "address_dec": 119,
+      "address_hex": "0x0077",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №19. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_20",
+      "name": "Значение на входе №20",
+      "address_dec": 120,
+      "address_hex": "0x0078",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №20. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_21",
+      "name": "Значение на входе №21",
+      "address_dec": 121,
+      "address_hex": "0x0079",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №21. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_22",
+      "name": "Значение на входе №22",
+      "address_dec": 122,
+      "address_hex": "0x007A",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №22. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_23",
+      "name": "Значение на входе №23",
+      "address_dec": 123,
+      "address_hex": "0x007B",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №23. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_24",
+      "name": "Значение на входе №24",
+      "address_dec": 124,
+      "address_hex": "0x007C",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №24. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_25",
+      "name": "Значение на входе №25",
+      "address_dec": 125,
+      "address_hex": "0x007D",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №25. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_26",
+      "name": "Значение на входе №26",
+      "address_dec": 126,
+      "address_hex": "0x007E",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №26. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_27",
+      "name": "Значение на входе №27",
+      "address_dec": 127,
+      "address_hex": "0x007F",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №27. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_28",
+      "name": "Значение на входе №28",
+      "address_dec": 128,
+      "address_hex": "0x0080",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №28. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_29",
+      "name": "Значение на входе №29",
+      "address_dec": 129,
+      "address_hex": "0x0081",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №29. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_30",
+      "name": "Значение на входе №30",
+      "address_dec": 130,
+      "address_hex": "0x0082",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №30. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_31",
+      "name": "Значение на входе №31",
+      "address_dec": 131,
+      "address_hex": "0x0083",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №31. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    },
+    {
+      "id": "counter_32",
+      "name": "Значение на входе №32",
+      "address_dec": 132,
+      "address_hex": "0x0084",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": null,
+      "scale": null,
+      "description": "Счётчик импульсов дискретного входа №32. Сбрасывается записью 0.",
+      "function_read": [
+        3,
+        4
+      ],
+      "function_write": [
+        16
+      ]
+    }
+  ],
+  "unset": [
+    {
+      "item": "дискретные выходы и их регистры",
+      "reason": "МВ110-24/220.32ДН имеет только 32 дискретных входа; регистров выходов в руководстве нет"
+    },
+    {
+      "item": "регистры уставки и команды включения/выключения",
+      "reason": "в Приложении Б такие регистры отсутствуют"
+    }
+  ],
+  "notes": [
+    "В Modbus бит 1 = «Замкнут». В протоколе DCON значение инвертировано (1 = «Разомкнут»); DCON в проекте не используется.",
+    "Регистр 99..100 читается как Uint32 (два регистра подряд); отдельные слова описаны записями input_mask_hi и input_mask_lo."
+  ]
+}

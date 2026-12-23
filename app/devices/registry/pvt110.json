@@ -1,0 +1,538 @@
+{
+  "device": "PVT110-RS",
+  "title": "ПВТ110-RS",
+  "kind": "humidity_temperature_sensor",
+  "protocol": "Modbus RTU",
+  "source": {
+    "document": "Руководство по эксплуатации ПВТ110-RS, 1-RU-121282-1.6 (файл docs/manuals/re_pvt110-rs.md)",
+    "sections": [
+      "Приложение А. Описание карты регистров Modbus"
+    ],
+    "url": "https://docs.owen.ru/product/pvt110/doc/rukovodstvo-po-ekspluatacii-pvt110-_1"
+  },
+  "modbus": {
+    "role": "slave",
+    "slave_address_range": [
+      1,
+      99
+    ],
+    "functions_read": [
+      3
+    ],
+    "functions_write": [
+      6,
+      16
+    ],
+    "exception_codes": {
+      "1": "код функции не может быть обработан",
+      "2": "адрес данных недоступен",
+      "3": "недопустимое значение в поле данных"
+    },
+    "address_note": "Адреса даны как в руководстве. FLOAT32 занимает 2 регистра, строки по 2 символа на регистр."
+  },
+  "serial_defaults": {
+    "baudrate": 9600,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "slave_address": 16
+  },
+  "measurement": {
+    "humidity": {
+      "unit": "%ОВ",
+      "range": [
+        0,
+        100
+      ],
+      "accuracy": 3.0
+    },
+    "temperature": {
+      "unit": "°C",
+      "range": [
+        -40,
+        80
+      ],
+      "accuracy": 0.5
+    }
+  },
+  "registers": [
+    {
+      "id": "device_name",
+      "name": "Название датчика",
+      "address_dec": 1000,
+      "address_hex": "0x03E8",
+      "count": 6,
+      "type": "STRING[12]",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": "PVT110",
+      "scale": null,
+      "description": "Название прибора, используется для верификации в конфигураторах.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "firmware_version",
+      "name": "Версия ПО",
+      "address_dec": 1006,
+      "address_hex": "0x03EE",
+      "count": 3,
+      "type": "STRING[6]",
+      "access": "R",
+      "unit": null,
+      "range": "01.00..99.99",
+      "default": null,
+      "scale": null,
+      "description": "Текущая версия встроенного ПО.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "serial_number",
+      "name": "Заводской номер",
+      "address_dec": 1104,
+      "address_hex": "0x0450",
+      "count": 10,
+      "type": "STRING[20]",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Заводской номер прибора.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Состояние датчика",
+      "address_dec": 1300,
+      "address_hex": "0x0514",
+      "count": 1,
+      "type": "UC8",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Два флага состояния прибора.",
+      "bits": [
+        {
+          "bit": 0,
+          "0": "есть связь с зондом",
+          "1": "нет связи с зондом"
+        },
+        {
+          "bit": 1,
+          "0": "температура в пределах измерения",
+          "1": "температура выше верхнего предела (+80 °C)"
+        }
+      ],
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "command",
+      "name": "Команда управления",
+      "address_dec": 1400,
+      "address_hex": "0x0578",
+      "count": 1,
+      "type": "UC8",
+      "access": "W",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "bit0 = 1: программная перезагрузка прибора; bit1 = 1: сброс всех настроек на заводские.",
+      "bits": [
+        {
+          "bit": 0,
+          "1": "программная перезагрузка"
+        },
+        {
+          "bit": 1,
+          "1": "сброс настроек на заводские"
+        }
+      ],
+      "function_write": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "humidity",
+      "name": "Значение влажности",
+      "address_dec": 2200,
+      "address_hex": "0x0898",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "R",
+      "unit": "%ОВ",
+      "range": "0.00..100",
+      "default": null,
+      "scale": null,
+      "description": "Текущая относительная влажность.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "temperature",
+      "name": "Значение температуры",
+      "address_dec": 2250,
+      "address_hex": "0x08CA",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "R",
+      "unit": "°C",
+      "range": "-40.00..80.00",
+      "default": null,
+      "scale": null,
+      "description": "Текущая температура.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "dew_point",
+      "name": "Значение температуры точки росы",
+      "address_dec": 2252,
+      "address_hex": "0x08CC",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "R",
+      "unit": "°C",
+      "range": "-80.00..80.00",
+      "default": null,
+      "scale": null,
+      "description": "Расчётное значение при давлении 101,325 кПа.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "humidity_upper_limit",
+      "name": "Верхний предел измерения влажности",
+      "address_dec": 5302,
+      "address_hex": "0x14B6",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "R",
+      "unit": "%ОВ",
+      "range": null,
+      "default": 100,
+      "scale": null,
+      "description": "Справочное значение верхнего предела измерения влажности.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "humidity_lower_limit",
+      "name": "Нижний предел измерения влажности",
+      "address_dec": 5304,
+      "address_hex": "0x14B8",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "R",
+      "unit": "%ОВ",
+      "range": null,
+      "default": 0.0,
+      "scale": null,
+      "description": "Справочное значение нижнего предела измерения влажности.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "humidity_filter",
+      "name": "Постоянная времени фильтра влажности",
+      "address_dec": 5310,
+      "address_hex": "0x14BE",
+      "count": 1,
+      "type": "UC8",
+      "access": "RW",
+      "unit": "с",
+      "range": "0..100",
+      "default": 0,
+      "scale": null,
+      "description": "Задержка между обновлениями значения в регистре 2200.",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "humidity_alarm_value",
+      "name": "Аварийное значение влажности",
+      "address_dec": 5313,
+      "address_hex": "0x14C1",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "RW",
+      "unit": "%ОВ",
+      "range": "-100..100",
+      "default": 0,
+      "scale": null,
+      "description": "Значение, которое прибор выводит в регистре 2200 в аварийном состоянии (нет связи с зондом или выход за верхний предел температуры).",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "temperature_upper_limit",
+      "name": "Верхний предел измерения температуры",
+      "address_dec": 5352,
+      "address_hex": "0x14E8",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "R",
+      "unit": "°C",
+      "range": null,
+      "default": 80.0,
+      "scale": null,
+      "description": "Справочное значение верхнего предела измерения температуры.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "temperature_lower_limit",
+      "name": "Нижний предел измерения температуры",
+      "address_dec": 5354,
+      "address_hex": "0x14EA",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "R",
+      "unit": "°C",
+      "range": null,
+      "default": -40.0,
+      "scale": null,
+      "description": "Справочное значение нижнего предела измерения температуры.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "temperature_filter",
+      "name": "Постоянная времени фильтра температуры",
+      "address_dec": 5360,
+      "address_hex": "0x14F0",
+      "count": 1,
+      "type": "UC8",
+      "access": "RW",
+      "unit": "с",
+      "range": "0..100",
+      "default": 0,
+      "scale": null,
+      "description": "Задержка между обновлениями значения в регистре 2250.",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "temperature_alarm_value",
+      "name": "Аварийное значение температуры",
+      "address_dec": 5363,
+      "address_hex": "0x14F3",
+      "count": 2,
+      "type": "FLOAT32",
+      "access": "RW",
+      "unit": "°C",
+      "range": "-100..100",
+      "default": 0,
+      "scale": null,
+      "description": "Значение, которое прибор выводит в регистре 2250 в аварийном состоянии.",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "byte_order",
+      "name": "Последовательность байт в двухбайтовых данных",
+      "address_dec": 5601,
+      "address_hex": "0x15E1",
+      "count": 1,
+      "type": "UC8",
+      "access": "RW",
+      "unit": null,
+      "range": null,
+      "default": 11,
+      "scale": null,
+      "description": "Порядок байт в STRING, FLOAT32 и UC16.",
+      "values": {
+        "11": "старший байт первый",
+        "12": "младший байт первый"
+      },
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "slave_address",
+      "name": "Сетевой адрес",
+      "address_dec": 5602,
+      "address_hex": "0x15E2",
+      "count": 1,
+      "type": "UC8",
+      "access": "R",
+      "unit": null,
+      "range": "1..99",
+      "default": 16,
+      "scale": null,
+      "description": "Справочно. Задаётся переключателями на плате.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "baudrate",
+      "name": "Скорость обмена",
+      "address_dec": 5603,
+      "address_hex": "0x15E3",
+      "count": 1,
+      "type": "UC8",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": 4,
+      "scale": null,
+      "description": "Справочно. Задаётся переключателем на плате.",
+      "values": {
+        "2": "2400",
+        "3": "4800",
+        "4": "9600",
+        "5": "14400",
+        "6": "19200",
+        "7": "28800",
+        "8": "38400",
+        "9": "56000",
+        "10": "57600",
+        "11": "115200"
+      },
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "data_bits",
+      "name": "Количество бит данных",
+      "address_dec": 5604,
+      "address_hex": "0x15E4",
+      "count": 1,
+      "type": "UC8",
+      "access": "R",
+      "unit": null,
+      "range": "7/8",
+      "default": 8,
+      "scale": null,
+      "description": "Справочно.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "parity",
+      "name": "Контроль чётности",
+      "address_dec": 5605,
+      "address_hex": "0x15E5",
+      "count": 1,
+      "type": "UC8",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": 0,
+      "scale": null,
+      "description": "Справочно.",
+      "values": {
+        "0": "нет",
+        "1": "чётный",
+        "2": "нечётный"
+      },
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "stop_bits",
+      "name": "Количество стоп-битов",
+      "address_dec": 5606,
+      "address_hex": "0x15E6",
+      "count": 1,
+      "type": "UC8",
+      "access": "UNSET",
+      "unit": null,
+      "range": null,
+      "default": 0,
+      "scale": null,
+      "description": "Справочно. Тип доступа в таблице руководства не указан.",
+      "values": {
+        "0": "1",
+        "1": "1,5",
+        "2": "2"
+      }
+    },
+    {
+      "id": "response_timeout",
+      "name": "Таймаут ответа",
+      "address_dec": 5607,
+      "address_hex": "0x15E7",
+      "count": 2,
+      "type": "UC16",
+      "access": "RW",
+      "unit": "мс",
+      "range": "1..1000",
+      "default": 100,
+      "scale": null,
+      "description": "Задержка между получением команды и отправкой ответа.",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6,
+        16
+      ]
+    }
+  ],
+  "unset": [
+    {
+      "item": "тип сенсора",
+      "reason": "регистра типа сенсора в карте ПВТ110-RS нет"
+    },
+    {
+      "item": "включение/выключение датчика",
+      "reason": "в карте есть только перезагрузка и сброс на заводские настройки (регистр 1400)"
+    },
+    {
+      "item": "записываемые верхний и нижний пределы",
+      "reason": "пределы измерения (5302, 5304, 5352, 5354) доступны только для чтения; записываемы только фильтры и аварийные значения"
+    }
+  ],
+  "notes": [
+    "Если в проекте нужны уставки верхний/нижний предел, их придётся хранить на стороне приложения. Регистров уставок в приборе нет."
+  ]
+}

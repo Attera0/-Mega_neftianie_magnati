@@ -1,0 +1,960 @@
+{
+  "device": "PCHV1-1K5-A",
+  "title": "ПЧВ1-1К5-А",
+  "kind": "frequency_converter",
+  "protocol": "Modbus RTU",
+  "source": {
+    "document": "Руководство по эксплуатации ПЧВ1 [М01], 1-RU-119988-1.13 (файл docs/manuals/re_pchv1.md)",
+    "sections": [
+      "Параметры группы F12 (связь)",
+      "Карта регистров Modbus"
+    ],
+    "url": "https://docs.owen.ru/product/pcv1-m01-preobrazovateli-castoty/doc/rukovodstvo-po-ekspluatacii-pcv1"
+  },
+  "modbus": {
+    "role": "slave",
+    "slave_address_range": [
+      1,
+      247
+    ],
+    "functions_read": [
+      3
+    ],
+    "functions_write": [
+      6
+    ],
+    "data_type": "Uint16",
+    "address_note": "Каждый регистр доступен по двум адресам: 0x2xxx и 0x3xxx (alias_address_hex). Руководство описывает общее семейство ПЧВ1 [М01]."
+  },
+  "serial_defaults": {
+    "baudrate": 9600,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "slave_address": 1
+  },
+  "ratings": {
+    "power_kw": 1.5,
+    "input": "1 фаза, 220 В",
+    "output": "3 фазы",
+    "max_output_current_a": 7.0
+  },
+  "registers": [
+    {
+      "id": "set_frequency",
+      "name": "Заданная частота",
+      "address_dec": 8192,
+      "address_hex": "0x2000",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "Гц",
+      "range": "0.00..320.00",
+      "default": null,
+      "scale": 0.01,
+      "description": "Заданная частота коммуникации. Значение = частота в Гц × 100 (5000 = 50,00 Гц).",
+      "alias_address_hex": "0x3000",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "command",
+      "name": "Задаваемая команда",
+      "address_dec": 8193,
+      "address_hex": "0x2001",
+      "count": 1,
+      "type": "Uint16",
+      "access": "W",
+      "unit": null,
+      "range": "0x0000..0x0103",
+      "default": "0x0000",
+      "scale": null,
+      "description": "Команда управления преобразователем. После записи 0x0008 запуск возможен только после записи 0x0009 или перезагрузки.",
+      "alias_address_hex": "0x3001",
+      "values": {
+        "0x0000": "неверная команда",
+        "0x0001": "запуск в прямом направлении",
+        "0x0002": "запуск в обратном направлении",
+        "0x0003": "фиксированная скорость в прямом направлении",
+        "0x0004": "фиксированная скорость в обратном направлении",
+        "0x0005": "останов с замедлением",
+        "0x0006": "останов",
+        "0x0007": "сброс аварии",
+        "0x0008": "запрет запуска",
+        "0x0009": "разрешение запуска",
+        "0x0101": "автонастройка с вращением (F2.07 = 1) плюс команда «Пуск»",
+        "0x0102": "автонастройка без вращения (F2.07 = 2) плюс команда «Пуск»",
+        "0x0103": "автоопределение сопротивления статора (F2.07 = 3) плюс команда «Пуск»"
+      },
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Информация о состоянии преобразователя частоты",
+      "address_dec": 8194,
+      "address_hex": "0x2002",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Двоичный код состояния.",
+      "alias_address_hex": "0x3002",
+      "bits": [
+        {
+          "bit": 0,
+          "0": "остановлен",
+          "1": "в работе"
+        },
+        {
+          "bit": 1,
+          "0": "нет разгона",
+          "1": "разгон"
+        },
+        {
+          "bit": 2,
+          "0": "нет торможения",
+          "1": "торможение"
+        },
+        {
+          "bit": 3,
+          "0": "вращение в прямом направлении",
+          "1": "вращение в обратном направлении"
+        },
+        {
+          "bit": 4,
+          "0": "преобразователь исправен",
+          "1": "ошибка преобразователя"
+        },
+        {
+          "bit": 5,
+          "0": "заблокирован",
+          "1": "разблокирован"
+        },
+        {
+          "bit": 6,
+          "0": "нет предупреждений",
+          "1": "есть предупреждения"
+        },
+        {
+          "bit": 7,
+          "0": "запуск невозможен",
+          "1": "запуск возможен"
+        }
+      ],
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "fault_code",
+      "name": "Код неисправности преобразователя частоты",
+      "address_dec": 8195,
+      "address_hex": "0x2003",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": "0..127",
+      "default": 0,
+      "scale": null,
+      "description": "Значение соответствует коду неисправности преобразователя.",
+      "alias_address_hex": "0x3003",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "upper_frequency_limit",
+      "name": "Верхний предел частоты",
+      "address_dec": 8196,
+      "address_hex": "0x2004",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "Гц",
+      "range": "0.00..320.00",
+      "default": null,
+      "scale": 0.01,
+      "description": "Задание верхнего предела частоты. Значение = частота в Гц × 100.",
+      "alias_address_hex": "0x3004",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "torque_setpoint",
+      "name": "Задание крутящего момента",
+      "address_dec": 8197,
+      "address_hex": "0x2005",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "%",
+      "range": "0.0..100.0",
+      "default": null,
+      "scale": 0.1,
+      "description": "Задание крутящего момента.",
+      "alias_address_hex": "0x3005",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "torque_limit_forward",
+      "name": "Ограничение скорости в режиме контроля момента (прямое направление)",
+      "address_dec": 8198,
+      "address_hex": "0x2006",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "%",
+      "range": "0.0..100.0",
+      "default": null,
+      "scale": 0.1,
+      "description": "Ограничение скорости при вращении в прямом направлении.",
+      "alias_address_hex": "0x3006",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "torque_limit_reverse",
+      "name": "Ограничение скорости в режиме контроля момента (обратное направление)",
+      "address_dec": 8199,
+      "address_hex": "0x2007",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "%",
+      "range": "0.0..100.0",
+      "default": null,
+      "scale": 0.1,
+      "description": "Ограничение скорости при вращении в обратном направлении.",
+      "alias_address_hex": "0x3007",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "pid_setpoint",
+      "name": "Задаваемое значение ПИД-регулятора",
+      "address_dec": 8200,
+      "address_hex": "0x2008",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "%",
+      "range": "0.0..100.0",
+      "default": null,
+      "scale": 0.1,
+      "description": "Задание значения ПИД-регулятора.",
+      "alias_address_hex": "0x3008",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "pid_feedback",
+      "name": "Обратная связь ПИД-регулятора",
+      "address_dec": 8201,
+      "address_hex": "0x2009",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "%",
+      "range": "0.0..100.0",
+      "default": null,
+      "scale": 0.1,
+      "description": "Значение обратной связи ПИД-регулятора.",
+      "alias_address_hex": "0x3009",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "uf_separation",
+      "name": "Разделение U/f",
+      "address_dec": 8202,
+      "address_hex": "0x200A",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "%",
+      "range": "0.0..100.0",
+      "default": null,
+      "scale": 0.1,
+      "description": "Определение соотношения V/F.",
+      "alias_address_hex": "0x300A",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "accel_time_1",
+      "name": "Время разгона 1",
+      "address_dec": 8206,
+      "address_hex": "0x200E",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "с",
+      "range": "0.00..600.00",
+      "default": null,
+      "scale": 0.01,
+      "description": "Чтение и запись параметра F01.22 (время разгона с 0 Гц до установленного значения).",
+      "alias_address_hex": "0x300E",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "decel_time_1",
+      "name": "Время торможения 1",
+      "address_dec": 8207,
+      "address_hex": "0x200F",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "с",
+      "range": "0.00..600.00",
+      "default": null,
+      "scale": 0.01,
+      "description": "Чтение и запись параметра F01.23 (время торможения до 0 Гц с установленного значения).",
+      "alias_address_hex": "0x300F",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "fault_warning_code",
+      "name": "Коды неисправностей и предупреждений",
+      "address_dec": 8208,
+      "address_hex": "0x2010",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": "0..65535",
+      "default": 0,
+      "scale": null,
+      "description": "Коды 1..127 = неисправности, 28..159 = предупреждения, 0 = нет неисправностей. В руководстве диапазон указан как «6-65535»; пересечение диапазонов 1..127 и 28..159 в документе не поясняется.",
+      "alias_address_hex": "0x3010",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "torque_current",
+      "name": "Текущее значение крутящего момента",
+      "address_dec": 8209,
+      "address_hex": "0x2011",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": "%",
+      "range": "0.0..400.0",
+      "default": null,
+      "scale": 0.1,
+      "description": "Параметр для машин с ременной передачей.",
+      "alias_address_hex": "0x3011",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "torque_filter_time",
+      "name": "Время фильтрации для крутящего момента",
+      "address_dec": 8210,
+      "address_hex": "0x2012",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": "с",
+      "range": "0.000..600.000",
+      "default": null,
+      "scale": 0.001,
+      "description": "Чтение и запись параметра F03.47.",
+      "alias_address_hex": "0x3012",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "output_terminals_control",
+      "name": "Контроль клемм выходных сигналов",
+      "address_dec": 8216,
+      "address_hex": "0x2018",
+      "count": 1,
+      "type": "Uint16",
+      "access": "W",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Управление выходными клеммами. В параметрах F06.20..F06.24 должно быть задано значение 30.",
+      "alias_address_hex": "0x3018",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Y (выход с открытым коллектором)"
+        },
+        {
+          "bit": 1,
+          "name": "релейный выход"
+        }
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "ao_value",
+      "name": "Значение AO",
+      "address_dec": 8217,
+      "address_hex": "0x2019",
+      "count": 1,
+      "type": "Uint16",
+      "access": "W",
+      "unit": null,
+      "range": "0..100.00",
+      "default": null,
+      "scale": 0.01,
+      "description": "Задание выходного значения аналогового выхода. В параметре F06.01 должно быть задано значение 18.",
+      "alias_address_hex": "0x3019",
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "user_setting_1",
+      "name": "Пользовательская настройка 1",
+      "address_dec": 8219,
+      "address_hex": "0x201B",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": 0,
+      "scale": null,
+      "description": "Настройки устанавливаются при помощи подключённого компьютера.",
+      "alias_address_hex": "0x301B",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "user_setting_2",
+      "name": "Пользовательская настройка 2",
+      "address_dec": 8220,
+      "address_hex": "0x201C",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": 0,
+      "scale": null,
+      "description": "Настройки устанавливаются при помощи подключённого компьютера.",
+      "alias_address_hex": "0x301C",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "user_setting_3",
+      "name": "Пользовательская настройка 3",
+      "address_dec": 8221,
+      "address_hex": "0x201D",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": 0,
+      "scale": null,
+      "description": "Настройки устанавливаются при помощи подключённого компьютера.",
+      "alias_address_hex": "0x301D",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "user_setting_4",
+      "name": "Пользовательская настройка 4",
+      "address_dec": 8222,
+      "address_hex": "0x201E",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": 0,
+      "scale": null,
+      "description": "Настройки устанавливаются при помощи подключённого компьютера.",
+      "alias_address_hex": "0x301E",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "user_setting_5",
+      "name": "Пользовательская настройка 5",
+      "address_dec": 8223,
+      "address_hex": "0x201F",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "0..65535",
+      "default": 0,
+      "scale": null,
+      "description": "Настройки устанавливаются при помощи подключённого компьютера.",
+      "alias_address_hex": "0x301F",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "spi_mode",
+      "name": "Режим связи дополнительного порта SPI",
+      "address_dec": 13312,
+      "address_hex": "0x3400",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": "0..65535",
+      "default": 1,
+      "scale": null,
+      "description": "Значение по умолчанию 1.",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "digital_inputs_state",
+      "name": "Состояние клемм дискретных входных сигналов",
+      "address_dec": 13313,
+      "address_hex": "0x3401",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Бит = 1: клемма активирована, 0: не активирована.",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "клемма X1"
+        },
+        {
+          "bit": 1,
+          "name": "клемма X2"
+        },
+        {
+          "bit": 2,
+          "name": "клемма X3"
+        },
+        {
+          "bit": 3,
+          "name": "клемма X4"
+        },
+        {
+          "bit": 4,
+          "name": "клемма X5"
+        },
+        {
+          "bit": 5,
+          "name": "клемма X6"
+        },
+        {
+          "bit": 6,
+          "name": "клемма X7"
+        },
+        {
+          "bit": 7,
+          "name": "клемма X8"
+        },
+        {
+          "bit": 8,
+          "name": "клемма X9"
+        },
+        {
+          "bit": 9,
+          "name": "клемма X10"
+        }
+      ],
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "digital_outputs_state",
+      "name": "Состояние клемм дискретных выходных сигналов",
+      "address_dec": 13314,
+      "address_hex": "0x3402",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Бит = 1: клемма активирована, 0: не активирована.",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Y (выход с открытым коллектором)"
+        },
+        {
+          "bit": 1,
+          "name": "релейный выход"
+        }
+      ],
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "multifunction_input_0",
+      "name": "Назначение контакта 0 многофункциональных входов",
+      "address_dec": 13317,
+      "address_hex": "0x3405",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Каждая функция от 0 до 15 соответствует одному биту (1 = активирована).",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "multifunction_input_1",
+      "name": "Назначение контакта 1 многофункциональных входов",
+      "address_dec": 13318,
+      "address_hex": "0x3406",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Каждая функция от 16 до 31 соответствует одному биту (1 = активирована).",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "multifunction_input_2",
+      "name": "Назначение контакта 2 многофункциональных входов",
+      "address_dec": 13319,
+      "address_hex": "0x3407",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Каждая функция от 32 до 47 соответствует одному биту (1 = активирована).",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "multifunction_input_3",
+      "name": "Назначение контакта 3 многофункциональных входов",
+      "address_dec": 13320,
+      "address_hex": "0x3408",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Каждая функция от 48 до 63 соответствует одному биту (1 = активирована).",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "multifunction_input_4",
+      "name": "Назначение контакта 4 многофункциональных входов",
+      "address_dec": 13321,
+      "address_hex": "0x3409",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Каждая функция от 64 до 79 соответствует одному биту (1 = активирована).",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "multifunction_input_5",
+      "name": "Назначение контакта 5 многофункциональных входов",
+      "address_dec": 13322,
+      "address_hex": "0x340A",
+      "count": 1,
+      "type": "Uint16",
+      "access": "R",
+      "unit": null,
+      "range": null,
+      "default": null,
+      "scale": null,
+      "description": "Каждая функция от 80 до 95 соответствует одному биту (1 = активирована).",
+      "function_read": [
+        3
+      ]
+    },
+    {
+      "id": "user_fault_register",
+      "name": "Пользовательский регистр неисправностей",
+      "address_dec": 13824,
+      "address_hex": "0x3600",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "11..18",
+      "default": null,
+      "scale": null,
+      "description": "Значения 11..18 соответствуют неисправностям E.FA1..E.FA8.",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    },
+    {
+      "id": "user_warning_register",
+      "name": "Пользовательский регистр предупреждений",
+      "address_dec": 13825,
+      "address_hex": "0x3601",
+      "count": 1,
+      "type": "Uint16",
+      "access": "RW",
+      "unit": null,
+      "range": "11..16",
+      "default": 0,
+      "scale": null,
+      "description": "Значения 11..16 соответствуют предупреждениям A.FA1..A.FA6.",
+      "function_read": [
+        3
+      ],
+      "function_write": [
+        6
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "code": "F12.00",
+      "address_dec": 3072,
+      "address_hex": "0x0C00",
+      "name": "Выбор ведущего-ведомого",
+      "change_allowed_in": "STOP",
+      "range": "0..1",
+      "default": 0,
+      "values": {
+        "0": "ведомый",
+        "1": "ведущий"
+      }
+    },
+    {
+      "code": "F12.01",
+      "address_dec": 3073,
+      "address_hex": "0x0C01",
+      "name": "Адрес связи по протоколу Modbus",
+      "change_allowed_in": "STOP",
+      "range": "1..247",
+      "default": 1
+    },
+    {
+      "code": "F12.02",
+      "address_dec": 3074,
+      "address_hex": "0x0C02",
+      "name": "Скорость передачи данных",
+      "change_allowed_in": "STOP",
+      "range": "0..6",
+      "default": 3,
+      "values": {
+        "0": "1200",
+        "1": "2400",
+        "2": "4800",
+        "3": "9600",
+        "4": "19200",
+        "5": "38400",
+        "6": "57600"
+      }
+    },
+    {
+      "code": "F12.03",
+      "address_dec": 3075,
+      "address_hex": "0x0C03",
+      "name": "Формат данных по протоколу Modbus",
+      "change_allowed_in": "STOP",
+      "range": "0..5",
+      "default": 0,
+      "values": {
+        "0": "N,8,1",
+        "1": "E,8,1",
+        "2": "O,8,1",
+        "3": "N,8,2",
+        "4": "E,8,2",
+        "5": "O,8,2"
+      }
+    },
+    {
+      "code": "F12.04",
+      "address_dec": 3076,
+      "address_hex": "0x0C04",
+      "name": "Обработка ответа на передачу по протоколу Modbus",
+      "change_allowed_in": "RUN",
+      "range": "0..1",
+      "default": 0,
+      "values": {
+        "0": "отправлять ответ на команды записи",
+        "1": "не отправлять ответ на команды записи"
+      }
+    },
+    {
+      "code": "F12.05",
+      "address_dec": 3077,
+      "address_hex": "0x0C05",
+      "name": "Задержка ответа по протоколу Modbus",
+      "change_allowed_in": "RUN",
+      "range": "0..500 мс",
+      "default": 0
+    },
+    {
+      "code": "F12.06",
+      "address_dec": 3078,
+      "address_hex": "0x0C06",
+      "name": "Время неисправности тайм-аута связи по протоколу Modbus",
+      "change_allowed_in": "RUN",
+      "range": "0.1..100.0 с",
+      "default": 1.0
+    },
+    {
+      "code": "F12.07",
+      "address_dec": 3079,
+      "address_hex": "0x0C07",
+      "name": "Обработка отключения связи",
+      "change_allowed_in": "RUN",
+      "range": "0..3",
+      "default": 0,
+      "values": {
+        "0": "отключено",
+        "1": "неисправность и свободная остановка",
+        "2": "предупреждение и продолжение работы",
+        "3": "принудительная остановка"
+      }
+    },
+    {
+      "code": "F12.08",
+      "address_dec": 3080,
+      "address_hex": "0x0C08",
+      "name": "Нулевое смещение регистра 0x3000",
+      "change_allowed_in": "RUN",
+      "range": "-100.00..100.00",
+      "default": 0.0
+    },
+    {
+      "code": "F12.09",
+      "address_dec": 3081,
+      "address_hex": "0x0C09",
+      "name": "Коэффициент масштабирования регистра 0x3000",
+      "change_allowed_in": "RUN",
+      "range": "0.0..500.0 %",
+      "default": 100.0
+    }
+  ],
+  "unset": [
+    {
+      "item": "значение аналоговых входов (AI1, AI2)",
+      "reason": "в карте регистров Modbus нет регистров с измеренным значением аналогового входа; есть только состояние дискретных клемм X1..X10 (0x3401)"
+    },
+    {
+      "item": "выходная частота (текущая)",
+      "reason": "в карте регистров нет регистра текущей выходной частоты; 0x2000 содержит заданную частоту"
+    },
+    {
+      "item": "выходной ток, напряжение, мощность",
+      "reason": "в карте регистров отсутствуют"
+    }
+  ],
+  "notes": [
+    "Пуск вперёд = запись 0x0001 в 0x2001, останов = 0x0005 (с замедлением) или 0x0006 (останов).",
+    "Модель ПЧВ1-1К5-А: питание 1 фаза 220 В, мощность 1,5 кВт, максимальный выходной ток 7,0 А.",
+    "Карта общая для всех моделей семейства ПЧВ1; различий по модели 1К5-А в документе нет."
+  ]
+}
