@@ -10,7 +10,7 @@
     --card-bg: #ffffff;
     --card-border: #e2e6ec;
     --text: #1c2634;
-    --text-secondary: #55606f;
+    --text-secondary: #475569;
     --text-muted: #8a93a1;
     --ok: #217a45;
     --ok-bg: #e8f4ed;
@@ -78,7 +78,7 @@ body {
     font-weight: 600;
     margin-bottom: 16px;
 }
-.hint { margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); }
+.hint { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
 
 /* ---------- Кнопки и элементы управления ---------- */
 .btn {
@@ -95,6 +95,21 @@ body {
 .btn:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
 .btn-secondary { border-color: #d4dae2; color: var(--text-secondary); }
 .btn-secondary:hover { background: #eef1f5; }
+/* Основная кнопка формы: акцентная, чтобы не сливаться со светлой карточкой */
+form button[type="submit"].btn:not(.btn-secondary) {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+    font-weight: 500;
+}
+form button[type="submit"].btn:not(.btn-secondary):hover {
+    background: #1e293b;
+    border-color: #1e293b;
+}
+form button[type="submit"].btn:not(.btn-secondary):active {
+    background: #020617;
+    border-color: #020617;
+}
 select, .field input {
     padding: 8px 10px;
     border: 1px solid var(--card-border);
@@ -122,7 +137,7 @@ select { font-variant-numeric: tabular-nums; }
 .device-journal-wrap { margin-top: 16px; }
 
 .subtitle {
-    font-size: 0.875rem;
+    font-size: 13px;
     font-weight: 400;
     color: var(--text-secondary);
     margin-left: 12px;
@@ -132,7 +147,7 @@ select { font-variant-numeric: tabular-nums; }
 .device-form { display: grid; gap: 12px; }
 .device-form-row { grid-template-columns: auto auto 1fr; align-items: center; justify-content: start; }
 .field { display: grid; gap: 4px; }
-.field-label { font-size: 0.8rem; color: var(--text-secondary); }
+.field-label { font-size: 13px; color: var(--text-secondary); }
 .form-result { min-height: 1.25em; font-size: 0.85rem; color: var(--text-secondary); }
 .form-error { color: var(--error); }
 
