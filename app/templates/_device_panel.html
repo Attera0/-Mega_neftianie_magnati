@@ -1,0 +1,27 @@
+{# Блок «управление/индикация/фото/документация» страницы прибора.
+   Строгая сетка ТЗ: слева форма и элементы ввода (device.html задает сам),
+   справа фото, статус и ссылка на документацию, снизу журнал состояний. #}
+<div class="card device-status-card">
+    <h2 class="card-title">Текущий статус</h2>
+    <div id="device-state-box" data-device="{{ device_id }}">
+        <p class="device-state-line">
+            <span class="state-badge st-unknown" id="device-state-badge">Загрузка…</span>
+        </p>
+        <p class="device-state-msg" id="device-state-msg">—</p>
+    </div>
+</div>
+
+<div class="card device-photo-card">
+    <h2 class="card-title">Внешний вид прибора</h2>
+    <img class="device-photo" src="/static/img/{{ device_id }}.png"
+         alt="Внешний вид прибора {{ device_id }}">
+</div>
+
+<div class="card device-doc-card">
+    <h2 class="card-title">Документация</h2>
+    <p>
+        <a class="doc-link" id="device-doc-link" href="#"
+           data-attrs-url="{{ doc_url|default('', true) }}">Руководство на сайте ОВЕН ↗</a>
+        <span id="device-doc-note" class="hint">{{ doc_note|default('Ссылка откроется в новой вкладке.', true) }}</span>
+    </p>
+</div>

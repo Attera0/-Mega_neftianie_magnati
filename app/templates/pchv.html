@@ -1,5 +1,51 @@
 {% extends "base.html" %}
 {% block title %}ПЧВ{% endblock %}
 {% block content %}
-<section class="page"><h1>ПЧВ1-1К5-А</h1><p class="placeholder">Каркас страницы. Данные от Flask-сервиса — этап 11.</p></section>
+<section class="page">
+    <h1>ПЧВ1-1К5-А <span class="subtitle">преобразователь частоты; команды через Flask-сервис</span></h1>
+
+    <div class="device-grid">
+        <div class="device-main">
+            <div class="card">
+                <h2 class="card-title">Задание частоты</h2>
+                <form id="pchv-freq-form" class="device-form">
+                    <label class="field">
+                        <span class="field-label">Частота, Гц (0…50)</span>
+                        <input type="number" name="frequency" min="0" max="50" step="0.1" required>
+                    </label>
+                    <button type="submit" class="btn">Задать частоту</button>
+                    <p class="form-result" id="pchv-freq-result"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Пуск / останов</h2>
+                <form id="pchv-run-form" class="device-form device-form-row">
+                    <button type="submit" class="btn" id="pchv-start">Пуск</button>
+                    <button type="submit" class="btn btn-secondary" id="pchv-stop">Останов с замедлением</button>
+                    <p class="form-result" id="pchv-run-result"></p>
+                </form>
+                <p class="hint">
+                    Команды соответствуют регистру 0x2001: пуск 0x0001, останов с замедлением 0x0005.
+                    Требуется запущенный Flask-сервис (порт 5001) — модель эмулятора ПЧВ.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Индикация</h2>
+                <p class="indicator-row"><span class="indicator-label">Выходная частота</span><span id="pchv-freq" class="indicator-value">—</span></p>
+                <p class="indicator-row"><span class="indicator-label">Вход AI1</span><span id="pchv-ai1" class="indicator-value">—</span></p>
+                <p class="indicator-row"><span class="indicator-label">Ток нагрузки (TTL)</span><span id="pchv-ttl" class="indicator-value">—</span></p>
+            </div>
+        </div>
+
+        <div class="device-side">
+            {% include "_device_panel.html" %}
+        </div>
+    </div>
+
+    <div class="device-journal-wrap">
+        {% include "_device_journal.html" %}
+    </div>
+</section>
 {% endblock %}

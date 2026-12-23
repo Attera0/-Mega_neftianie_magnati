@@ -143,6 +143,7 @@ class DeviceBase:
             "device_id": self.device_id,
             "title": self.title,
             "kind": self.kind,
+            "doc_url": self.doc_url,
             "has_data": self.has_data(),
             "state": state,
             "message": message,

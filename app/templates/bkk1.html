@@ -2,17 +2,55 @@
 {% block title %}БКК1{% endblock %}
 {% block content %}
 <section class="page">
-    <h1>БКК1</h1>
-    <div class="device-layout">
+    <h1>БКК1 <span class="subtitle">блок контроля качества; модель состояния приложения</span></h1>
+
+    <div class="device-grid">
         <div class="device-main">
             <div class="card">
                 <h2 class="card-title">Управление</h2>
-                <p class="placeholder">Формы управления — этап 11.</p>
+                <form id="bkk-form" class="device-form">
+                    <label class="field">
+                        <span class="field-label">Качество продукта</span>
+                        <select name="product_ok">
+                            <option value="true">В норме</option>
+                            <option value="false">Вне нормы</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Насос</span>
+                        <select name="pump_on">
+                            <option value="true">Включен</option>
+                            <option value="false">Остановлен</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Уровень продукта, % (0…100)</span>
+                        <input type="number" name="level" min="0" max="100" step="0.1" placeholder="например, 42.5">
+                    </label>
+                    <button type="submit" class="btn">Применить</button>
+                    <p class="form-result" id="bkk-result"></p>
+                </form>
+                <p class="hint">
+                    Учебная модель: реальные сигналы БКК1 приходят от кондуктометрических датчиков уровня;
+                    здесь состояние вводится вручную через форму.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Индикация</h2>
+                <p class="indicator-row"><span class="indicator-label">Качество продукта</span><span id="bkk-product" class="indicator-value">—</span></p>
+                <p class="indicator-row"><span class="indicator-label">Насос</span><span id="bkk-pump" class="indicator-value">—</span></p>
+                <p class="indicator-row"><span class="indicator-label">Уровень продукта</span><span id="bkk-level" class="indicator-value">—</span></p>
             </div>
         </div>
+
         <div class="device-side">
-            {% include "_device_journal.html" %}
+            {% include "_device_panel.html" %}
         </div>
+    </div>
+
+    <div class="device-journal-wrap">
+        {% include "_device_journal.html" %}
     </div>
 </section>
 {% endblock %}

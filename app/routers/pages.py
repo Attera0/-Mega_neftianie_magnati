@@ -23,17 +23,17 @@ async def bkk1(request: Request):
 
 @router.get("/pvt110", response_class=HTMLResponse)
 async def pvt110(request: Request):
-    return templates.TemplateResponse(request, "pvt110.html")
+    return templates.TemplateResponse(request, "pvt110.html", {"device_id": "pvt110"})
 
 
 @router.get("/pchv", response_class=HTMLResponse)
 async def pchv(request: Request):
-    return templates.TemplateResponse(request, "pchv.html")
+    return templates.TemplateResponse(request, "pchv.html", {"device_id": "pchv"})
 
 
 @router.get("/io", response_class=HTMLResponse)
 async def io(request: Request):
-    return templates.TemplateResponse(request, "io.html")
+    return templates.TemplateResponse(request, "io.html", {"device_id": "mv110"})
 
 
 @router.get("/events", response_class=HTMLResponse)

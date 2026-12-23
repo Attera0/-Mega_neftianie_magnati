@@ -88,6 +88,83 @@ select {
     font-size: 0.9rem;
 }
 
+/* Сетка страницы прибора: слева управление, справа панель, снизу журнал */
+.device-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.device-main { display: grid; gap: 16px; min-width: 0; }
+.device-side { display: grid; gap: 16px; min-width: 0; }
+.device-journal-wrap { margin-top: 16px; }
+
+.subtitle { font-size: 0.85rem; font-weight: 400; color: var(--unknown); margin-left: 8px; }
+
+/* Формы */
+.device-form { display: grid; gap: 12px; }
+.device-form-row { grid-template-columns: auto auto 1fr; align-items: center; }
+.field { display: grid; gap: 4px; }
+.field-label { font-size: 0.82rem; color: var(--unknown); }
+.field input, .field select {
+    padding: 8px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+.form-result { min-height: 1em; font-size: 0.85rem; }
+.form-error { color: var(--error); }
+
+/* Индикация */
+.indicator-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--card-border);
+    font-size: 0.92rem;
+}
+.indicator-row:last-child { border-bottom: none; }
+.indicator-label { color: var(--unknown); }
+.indicator-value { font-weight: 600; text-align: right; word-break: break-word; }
+
+/* Панель справа: статус, фото, документация */
+.device-state-line { margin-bottom: 6px; }
+.device-state-msg { font-size: 0.92rem; }
+.device-photo { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+.doc-link { color: var(--accent); text-decoration: none; }
+.doc-link:hover { text-decoration: underline; }
+
+/* Входы МВ110: сетка переключателей */
+.io-toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 6px;
+}
+.io-toggle {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.8rem;
+    padding: 4px 6px;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--card-bg);
+}
+.io-toggle input { margin: 0; }
+.io-counters {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+    .device-grid { grid-template-columns: 1fr; }
+    .device-form-row { grid-template-columns: 1fr; }
+}
+
 /* ---------- Главная страница ---------- */
 .home-layout {
     display: grid;

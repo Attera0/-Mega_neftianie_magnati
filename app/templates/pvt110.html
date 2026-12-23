@@ -1,5 +1,85 @@
 {% extends "base.html" %}
 {% block title %}ПВТ110{% endblock %}
 {% block content %}
-<section class="page"><h1>ПВТ110</h1><p class="placeholder">Каркас страницы. Реализация — этап 8.</p></section>
+<section class="page">
+    <h1>ПВТ110-RS <span class="subtitle">датчик влажности и температуры, Modbus RTU</span></h1>
+
+    <div class="device-grid">
+        <div class="device-main">
+            <div class="card">
+                <h2 class="card-title">Уставки тревоги по влажности</h2>
+                <form id="pvt-limits-form" class="device-form">
+                    <label class="field">
+                        <span class="field-label">Нижний предел, %ОВ (0…100)</span>
+                        <input type="number" name="low" min="0" max="100" step="0.1" required>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Верхний предел, %ОВ (0…100)</span>
+                        <input type="number" name="high" min="0" max="100" step="0.1" required>
+                    </label>
+                    <button type="submit" class="btn">Задать пределы</button>
+                    <p class="form-result" id="pvt-limits-result"></p>
+                </form>
+                <p class="hint">Уставки хранит приложение: в приборе пределы влажности доступны только для чтения.</p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Имитация измерений</h2>
+                <form id="pvt-measure-form" class="device-form">
+                    <label class="field">
+                        <span class="field-label">Влажность, %ОВ (0…100)</span>
+                        <input type="number" name="humidity" min="0" max="100" step="0.1">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Температура, °C (−40…80)</span>
+                        <input type="number" name="temperature" min="-40" max="80" step="0.1">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Связь с зондом</span>
+                        <select name="sensor_ok">
+                            <option value="">не менять</option>
+                            <option value="true">Есть</option>
+                            <option value="false">Нет (обрыв)</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="field-label">Темп. выше предела (+80 °C)</span>
+                        <select name="temp_over_limit">
+                            <option value="">не менять</option>
+                            <option value="true">Да</option>
+                            <option value="false">Нет</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="btn">Записать измерение</button>
+                    <p class="form-result" id="pvt-measure-result"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Обслуживание</h2>
+                <form id="pvt-reboot-form" class="device-form">
+                    <button type="submit" class="btn btn-secondary">Перезагрузка (регистр 1400, bit0)</button>
+                    <p class="form-result" id="pvt-reboot-result"></p>
+                </form>
+                <p class="hint">Перезагрузка сбрасывает измерения; уставки приложения сохраняются.</p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Индикация</h2>
+                <p class="indicator-row"><span class="indicator-label">Влажность</span><span id="pvt-humidity" class="indicator-value">—</span></p>
+                <p class="indicator-row"><span class="indicator-label">Температура</span><span id="pvt-temperature" class="indicator-value">—</span></p>
+                <p class="indicator-row"><span class="indicator-label">Связь с зондом</span><span id="pvt-sensor" class="indicator-value">—</span></p>
+                <p class="indicator-row"><span class="indicator-label">Уставки приложения</span><span id="pvt-limits" class="indicator-value">—</span></p>
+            </div>
+        </div>
+
+        <div class="device-side">
+            {% include "_device_panel.html" %}
+        </div>
+    </div>
+
+    <div class="device-journal-wrap">
+        {% include "_device_journal.html" %}
+    </div>
+</section>
 {% endblock %}
